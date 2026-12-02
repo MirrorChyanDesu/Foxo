@@ -127,6 +127,14 @@ python -m foxo
 3. On the main window, choose **Fullscreen**, **App Window** (bind the game window), or **Region** (with optional **Sentence Mode**).
 4. Start translating and control everything in-game via `F6` / `F7` / `F8`.
 
+### Korean OCR and translation
+
+Select Korean (韩语 KO) in the main window, choose application-window translation, and bind the game window. Stop translation to switch back to Japanese, the default. Both source languages target Simplified Chinese. Korean mode bypasses the Japanese game pack and global glossary. Memory and SQLite translation caches include the language pair.
+
+Korean mode uses WinRT regardless of the Japanese OCR engine preference. Install the WinRT Python dependencies and the Windows Korean OCR capability. If the recognizer is missing, run `Add-WindowsCapability -Online -Name 'Language.OCR~~~ko-KR~0.0.1.0'` in an elevated PowerShell and restart Foxo. The configured RapidOCR models do not include a Korean recognizer. OCR runs locally. Online translation sends recognized text and the language pair to the selected provider. MyMemory also receives the optional configured email.
+
+Run `python -m pytest tests/test_korean_menu.py -v` for missing-language handling, glossary isolation and synthetic menu recognition. On Windows with Korean OCR installed, the test recognized all three labels, including the quantity 120. MyMemory returned translations for the recognized lines, preserving the quantity. Short button translations were inaccurate. Live Korean window binding, overlay alignment, click-through and latency remain unverified.
+
 <div align="center">
   <img src=".github/assets/divider.svg" alt="" width="100%">
 </div>
@@ -270,11 +278,3 @@ pyinstaller foxo.spec --clean --noconfirm
 <div align="center">
   <img src=".github/assets/divider.svg" alt="" width="100%">
 </div>
-
-## Korean client test branch
-
-Select Korean (韩语 KO) in the main window, choose application-window translation, and bind the game window. Stop translation to switch back to Japanese, the default. Both source languages target Simplified Chinese. Korean mode bypasses the Japanese game pack and global glossary. Memory and SQLite translation caches include the language pair.
-
-Korean mode uses WinRT regardless of the Japanese OCR engine preference. Install the WinRT Python dependencies and the Windows Korean OCR capability. If the recognizer is missing, run `Add-WindowsCapability -Online -Name 'Language.OCR~~~ko-KR~0.0.1.0'` in an elevated PowerShell and restart Foxo. The configured RapidOCR models do not include a Korean recognizer. OCR runs locally. Online translation sends recognized text and the language pair to the selected provider. MyMemory also receives the optional configured email.
-
-Run `python -m unittest tests.test_korean_menu -v` for missing-language handling, glossary isolation and synthetic menu recognition. On Windows with Korean OCR installed, the test recognized all three labels, including the quantity 120. MyMemory returned translations for the recognized lines, preserving the quantity. Short button translations were inaccurate. Live Korean window binding, overlay alignment, click-through and latency remain unverified.
