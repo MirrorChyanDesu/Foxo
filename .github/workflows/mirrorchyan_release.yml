@@ -24,10 +24,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: portable
-            filename: '*win*x64*.zip'
-            os: win
-            arch: x64
           - package: glossary
             filename: '*ja*zh*.zip'
             os: ''
